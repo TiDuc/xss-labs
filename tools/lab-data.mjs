@@ -1,6 +1,6 @@
 // ============================================================================
 // NGUỒN DỮ LIỆU DUY NHẤT cho XSS Lab. Có đáp án, giữ kín.
-// Sinh ra: lab/src/meta.mjs (lab), src/lib/challenges.ts + flags.ts + challenge-notes.ts (hub).
+// Sinh ra: lab/src/meta.mjs (lab), src/lib/challenges.ts + flags.ts (hub).
 // Chạy: npm run gen:lab     Tự giải cả 40 bài để kiểm tra: npm run test:lab
 //
 // proof  Bằng chứng khai thác được, do trình duyệt nạn nhân xác nhận:

@@ -2,7 +2,6 @@
 //   -> lab/src/meta.mjs               (bài nào tồn tại, nạn nhân làm gì; KHÔNG có flag hay đáp án)
 //   -> src/lib/challenges.ts          (metadata công khai cho hub)
 //   -> src/lib/flags.ts               (mẫu flag, chỉ server; flag thật ký theo từng người chơi)
-//   -> src/lib/challenge-notes.ts     (mô tả + gợi ý cho trợ lý AI, chỉ server)
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -99,27 +98,6 @@ export function checkFlag(id: string, playerId: number, given: string): boolean 
   const b = Buffer.from(given);
   return a.length === b.length && timingSafeEqual(a, b);
 }
-`
-);
-w(
-  "src/lib/challenge-notes.ts",
-  `// AUTO-GENERATED từ tools/lab-data.mjs. CHỈ import ở server (trợ lý AI). Không chứa flag.
-import "server-only";
-
-export interface ChallengeNote {
-  title: string;
-  level: string;
-  goal: string;
-  start: string;
-  desc: string;
-  hints: string[];
-}
-
-export const NOTES: Record<string, ChallengeNote> = ${J(
-    Object.fromEntries(
-      CHALLENGES.map((c) => [c.id, { title: c.title, level: c.level, goal: goalOf(c), start: c.start, desc: c.desc, hints: c.hints }])
-    )
-  )};
 `
 );
 console.log("OK: 40 challenges.");

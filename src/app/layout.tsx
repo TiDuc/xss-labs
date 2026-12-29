@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Assistant from "@/components/Assistant";
 import Header from "@/components/Header";
 import "./globals.css";
 
@@ -19,7 +18,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen bg-paper font-sans text-[15px] leading-relaxed text-ink antialiased">
         <Header />
         {children}
-        <Assistant />
       </body>
     </html>
   );

@@ -19,13 +19,6 @@ export default function PrivacyPage() {
         <li>Whatever you type into the lab challenges, kept only in your own area of the lab database.</li>
       </ul>
 
-      <h2 className="pt-4 text-lg font-bold">The assistant</h2>
-      <p>
-        When you use the assistant, your messages, the challenge you are on and the lab URL you are trying are sent to
-        our AI provider (River, api.river.ai) to write the reply. We do not store the conversation; it stays in your
-        browser tab until you close it.
-      </p>
-
       <h2 className="pt-4 text-lg font-bold">How we use it</h2>
       <p>Only to run the site: log you in, record your solves and show the scoreboard. We do not sell or share it, and there are no ads or third-party trackers.</p>
 

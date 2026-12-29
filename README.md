@@ -9,7 +9,6 @@
 - Four levels with ten challenges each.
 - Accounts, flag submission and a scoreboard.
 - Every player gets their own flags, so copying someone else's scores nothing.
-- Optional AI assistant that gives hints step by step and never sees the flags.
 
 | Level | Points |
 |---|---|
@@ -61,9 +60,6 @@ If port 3200 is taken, change both `HUB_PORT` and `PUBLIC_URL` in `.env`.
 | `docker compose down` | Stop, keep accounts and scores |
 | `docker compose down -v` | Stop and erase everything |
 
-To turn on the AI assistant, put an API key in `CHAT_API_KEY` and run `docker compose up -d hub`.
-`CHAT_API_BASE` and `CHAT_MODEL` select another OpenAI-compatible provider or model.
-
 ## How it works
 
 | Service | |
@@ -93,5 +89,5 @@ npm run lint
 npm run test:lab        # solves all 40 challenges, needs Chrome installed
 ```
 
-Challenges, hints and answers all come from `tools/lab-data.mjs`. After editing it, run
+Challenges and answers all come from `tools/lab-data.mjs`. After editing it, run
 `npm run gen:lab` and `npm run test:lab`, then `docker compose up -d --build`.
