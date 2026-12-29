@@ -1,0 +1,63 @@
+# XSS Lab: chạy toàn bộ bằng một lệnh.
+#   powershell -ExecutionPolicy Bypass -File scripts\start-public.ps1   # chạy + link public cố định (Tailscale Funnel)
+#   docker compose up -d --build                                        # chỉ chạy ở máy, http://localhost:<HUB_PORT>
+#
+# Chỉ hub (Next.js) nhận request từ ngoài. Lab (trang lỗ hổng + trình duyệt nạn nhân) và Postgres
+# nằm trong network nội bộ, không mở cổng ra host: muốn vào lab phải đăng nhập ở hub.
+
+services:
+  lab:
+    build: ./lab
+    environment:
+      LAB_PROXY_KEY: ${LAB_PROXY_KEY:?đặt LAB_PROXY_KEY trong .env}
+      PORT: "4000"
+    # Trình duyệt nạn nhân cần bộ nhớ dùng chung; giới hạn tài nguyên để một người không làm nghẽn cả lab.
+    shm_size: "512mb"
+    restart: unless-stopped
+    networks: [labnet]
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?đặt POSTGRES_PASSWORD trong .env}
+      POSTGRES_DB: xss_hub
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d xss_hub"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    networks: [hubnet]
+
+  hub:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://hub:${POSTGRES_PASSWORD}@postgres:5432/xss_hub
+      BETTER_AUTH_URL: ${PUBLIC_URL:-http://localhost:3000}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?đặt BETTER_AUTH_SECRET trong .env}
+      FLAG_SECRET: ${FLAG_SECRET:?đặt FLAG_SECRET trong .env}
+      CHAT_API_KEY: ${CHAT_API_KEY:-}
+      CHAT_API_BASE: ${CHAT_API_BASE:-}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-60}
+      LAB_URL: http://lab:4000
+      LAB_PROXY_KEY: ${LAB_PROXY_KEY}
+    ports:
+      - "127.0.0.1:${HUB_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      lab:
+        condition: service_started
+    restart: unless-stopped
+    networks: [hubnet, labnet]
+
+networks:
+  labnet:
+  hubnet:
+
+volumes:
+  pgdata:

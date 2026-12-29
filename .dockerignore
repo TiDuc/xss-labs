@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.*
+lab
+tsconfig.tsbuildinfo
+*.md
+readme.txt
+logs

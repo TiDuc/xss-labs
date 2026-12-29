@@ -1,0 +1,7 @@
+{
+  "name": "xss-lab-victim",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/server.mjs" },
+  "dependencies": { "playwright-core": "1.66.1" }
+}
